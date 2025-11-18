@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialandProfessionalIssues_IsimuBlog.html</title>
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --text-light: #7f8c8d;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: white;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--accent);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Enhanced Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+            color: var(--secondary);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+            position: relative;
+        }
+
+        nav ul li a {
+            color: white;
+            font-weight: 500;
+            padding: 0.5rem 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        nav ul li a i {
+            font-size: 1.1rem;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after,
+        nav ul li a.active::after {
+            width: 100%;
+        }
+
+        nav ul li a.active {
+            color: var(--secondary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.9), rgba(52, 152, 219, 0.8), rgba(44, 62, 80, 0.9)), url(../image/a.jpg);
+            background-size: cover, 200% 200%;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 2rem;
+            animation: gradientShift 15s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 20%, rgba(0, 0, 0, 0.3) 100%);
+            z-index: 1;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+            animation: fadeInUp 1s ease-out 0.4s both;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 100px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            animation: fadeInUp 1s ease-out 0.6s both, pulse 2s infinite 2s;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(52, 152, 219, 0.6);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::after {
+            left: 100%;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .content-section h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .content-section h3 {
+            color: var(--secondary);
+            margin: 1.5rem 0 1rem;
+        }
+
+        .content-section p {
+            margin-bottom: 1rem;
+        }
+
+        .content-section ul,
+        .content-section ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Enhanced Media Sections */
+        .media-section {
+            margin: 2rem 0;
+        }
+
+        .media-section h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .media-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent), var(--secondary));
+        }
+
+        .media-section h2 i {
+            color: var(--secondary);
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .media-item {
+            background: var(--light);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .media-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(231, 76, 60, 0.1));
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .media-item:hover::before {
+            opacity: 1;
+        }
+
+        .media-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .media-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .media-item:hover .media-image {
+            transform: scale(1.05);
+        }
+
+        .media-video {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .media-item:hover .media-video {
+            transform: scale(1.05);
+        }
+
+        .media-audio {
+            width: 100%;
+            margin-top: 0;
+        }
+
+        .media-content {
+            padding: 1.2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .media-content h3 {
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .media-item:hover .media-content h3 {
+            color: var(--secondary);
+        }
+
+        .media-content p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .audio-item {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .audio-thumbnail {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .media-item:hover .audio-thumbnail {
+            transform: scale(1.05);
+        }
+
+        .audio-content {
+            padding: 1.2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .audio-player {
+            width: 100%;
+            margin-top: auto;
+        }
+
+        /* References */
+        .references {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .references h3 {
+            margin-top: 0;
+        }
+
+        .references ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .references li {
+            margin-bottom: 0.8rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .sidebar-widget {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-widget h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--light);
+        }
+
+        .sidebar-widget ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .sidebar-widget li {
+            margin-bottom: 0.8rem;
+            padding-left: 1rem;
+            position: relative;
+        }
+
+        .sidebar-widget li::before {
+            content: '•';
+            color: var(--secondary);
+            position: absolute;
+            left: 0;
+        }
+
+        /* Profile Page */
+        .profile-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .profile-header h1 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-info {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-image {
+            text-align: center;
+        }
+
+        .profile-image img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--secondary);
+        }
+
+        .profile-details h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .profile-details p {
+            margin-bottom: 0.8rem;
+        }
+
+        .quote-section {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .quote-section blockquote {
+            font-style: italic;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .quote-section cite {
+            color: var(--text-light);
+        }
+
+        /* Login Form */
+        .login-container {
+            max-width: 500px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .login-container h1 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+        }
+
+        .checkbox-group input {
+            margin-right: 0.5rem;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+
+        .form-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        /* Enhanced Footer Styles */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 0 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.2rem;
+            color: var(--secondary);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--secondary);
+        }
+
+        .footer-section p {
+            margin-bottom: 1rem;
+            color: #ddd;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-section ul li i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .footer-section a {
+            color: #ddd;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-newsletter form {
+            display: flex;
+            margin-top: 1rem;
+        }
+
+        .footer-newsletter input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+        }
+
+        .footer-newsletter button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0 15px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .footer-newsletter button:hover {
+            background: #2980b9;
+        }
+
+        .footer-bottom {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1.5rem 0;
+            text-align: center;
+        }
+
+        .footer-bottom-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .copyright {
+            margin-bottom: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0 0.75rem;
+            }
+
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-info {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .form-footer {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .media-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Enhanced Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="logo-text">Isimu<span>Cyber</span> Guardian</div>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul>
+                    <li><a href="home.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                    <li><a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Page Content -->
+    <main id="home-page">
+        <section class="hero">
+            <div class="container">
+                <h1>Understanding Cyberbullying & Online Harassment</h1>
+                <p>Learn how to recognize, prevent, and respond to digital abuse in our connected world.</p>
+                <a href="#main-content" class="btn">Learn More</a>
+            </div>
+        </section>
+
+        <div class="container main-content" id="main-content">
+            <div class="content-column">
+                <section class="content-section">
+                    <h2>What is Cyberbullying?</h2>
+                    <p>Cyberbullying is the use of digital communication tools to deliberately and repeatedly harass,
+                        threaten, or humiliate someone. Unlike traditional bullying, cyberbullying can happen 24/7,
+                        reach a victim anywhere, and be perpetrated anonymously, making it particularly damaging.</p>
+
+                    <h3>Common Forms of Cyberbullying</h3>
+                    <ul>
+                        <li><strong>Harassment:</strong> Sending offensive, rude, and insulting messages</li>
+                        <li><strong>Denigration:</strong> Spreading rumors or posting false information</li>
+                        <li><strong>Impersonation:</strong> Pretending to be someone else to damage their reputation
+                        </li>
+                        <li><strong>Outing:</strong> Sharing someone's private information without consent</li>
+                        <li><strong>Exclusion:</strong> Intentionally leaving someone out of online groups or activities
+                        </li>
+                        <li><strong>Cyberstalking:</strong> Repeated, intense harassment that includes threats</li>
+                    </ul>
+                </section>
+
+                <section class="content-section">
+                    <h2>The Impact of Cyberbullying</h2>
+                    <p>Cyberbullying can have severe consequences on victims' mental health, academic performance, and
+                        overall well-being. The constant nature of digital harassment means victims often feel they have
+                        no escape, leading to feelings of powerlessness and isolation.</p>
+
+                    <h3>Psychological Effects</h3>
+                    <p>Victims of cyberbullying often experience increased rates of:</p>
+                    <ul>
+                        <li>Anxiety and depression</li>
+                        <li>Low self-esteem</li>
+                        <li>Social isolation</li>
+                        <li>Sleep disturbances</li>
+                        <li>Academic difficulties</li>
+                        <li>In extreme cases, suicidal thoughts</li>
+                    </ul>
+
+                    <h3>Societal Impact</h3>
+                    <p>Beyond individual victims, cyberbullying contributes to a toxic online environment that affects
+                        everyone. It can:</p>
+                    <ul>
+                        <li>Reduce participation in online spaces, particularly among vulnerable groups</li>
+                        <li>Create environments where harassment becomes normalized</li>
+                        <li>Undermine digital platforms as spaces for healthy discourse</li>
+                        <li>Place additional burdens on schools, workplaces, and law enforcement</li>
+                    </ul>
+                </section>
+
+                <!-- Images Section -->
+                <section class="content-section media-section">
+                    <h2><i class="fas fa-images"></i> Educational Images</h2>
+                    <div class="media-grid">
+                        <div class="media-item">
+                            <img src="https://images.unsplash.com/photo-1584433144859-1fc3ab64a957?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                                alt="Illustration of cyberbullying concept" class="media-image">
+                            <div class="media-content">
+                                <h3>Understanding Digital Harassment</h3>
+                                <p>Visual representation of how cyberbullying affects individuals in digital spaces.</p>
+                            </div>
+                        </div>
+
+                        <div class="media-item">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                                alt="Digital safety concept" class="media-image">
+                            <div class="media-content">
+                                <h3>Digital Safety Practices</h3>
+                                <p>Important steps to protect yourself and others from online harassment.</p>
+                            </div>
+                        </div>
+
+                        <div class="media-item">
+                            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                                alt="Online privacy illustration" class="media-image">
+                            <div class="media-content">
+                                <h3>Protecting Your Online Privacy</h3>
+                                <p>How to maintain privacy and control your digital footprint.</p>
+                            </div>
+                        </div>
+
+                        <div class="media-item">
+                            <img src="https://images.unsplash.com/photo-1593642532842-98d0fd5ebc1a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                                alt="Social media awareness" class="media-image">
+                            <div class="media-content">
+                                <h3>Social Media Awareness</h3>
+                                <p>Understanding the impact of your online actions on others.</p>
+                            </div>
+                        </div>
+
+                        <div class="media-item">
+                            <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                                alt="Cyberbullying prevention" class="media-image">
+                            <div class="media-content">
+                                <h3>Prevention Strategies</h3>
+                                <p>Proactive approaches to prevent cyberbullying in your community.</p>
+                            </div>
+                        </div>
+
+                        <div class="media-item">
+                            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                                alt="Digital citizenship" class="media-image">
+                            <div class="media-content">
+                                <h3>Digital Citizenship</h3>
+                                <p>Being a responsible and ethical participant in the digital world.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section> 
+
+                <!-- Videos Section -->
+                <section class="content-section media-section">
+                    <h2><i class="fas fa-video"></i> Educational Videos</h2>
+                    <div class="media-grid">
+                        <div class="media-item">
+                            <video controls class="media-video"
+                                poster="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80">
+                                 <source src="../video/video1.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+
+                            <div class="media-content">
+                                <h3>Recognizing Cyberbullying</h3>
+                                <p>This video explains how to identify different forms of cyberbullying and online
+                                    harassment.</p>
+                            </div>
+                        </div>
+
+                        <div class="media-item">
+                            <video controls class="media-video"
+                                poster="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80">
+                                <source src="../video/digital-footprint.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="media-content">
+                                <h3>Digital Footprint Awareness</h3>
+                                <p>Understanding how your online actions create a permanent digital record.</p>
+                            </div>
+                        </div>
+
+                        <div class="media-item">
+                            <video controls class="media-video"
+                                poster="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80">
+                                 <source src="../video/online safety.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="media-content">
+                                <h3>Online Safety for Teens</h3>
+                                <p>Essential safety tips for teenagers navigating social media and online platforms.</p>
+                            </div>
+                        </div>
+
+                        <div class="media-item">
+                            <video controls class="media-video"
+                                poster="https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80">
+                                 <source src="../video/privacy setting.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="media-content">
+                                <h3>Privacy Settings Guide</h3>
+                                <p>How to configure privacy settings on popular social media platforms.</p>
+                            </div>
+                        </div>
+
+                        <div class="media-item">
+                            <video controls class="media-video"
+                                poster="https://images.unsplash.com/photo-1593642532842-98d0fd5ebc1a?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80">
+                                <source src="../video/upstander.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="media-content">
+                                <h3>Being an Upstander</h3>
+                                <p>Learn how to support victims and stand up against online harassment.</p>
+                            </div>
+                        </div>
+
+                        <div class="media-item">
+                            <video controls class="media-video"
+                                poster="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80">
+                                 <source src="../video/cyberbulling.mp4" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                            <div class="media-content">
+                                <h3>Mental Health & Cyberbullying</h3>
+                                <p>Understanding the psychological impact of online harassment and coping strategies.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Podcasts Section -->
+                <section class="content-section media-section">
+                    <h2><i class="fas fa-podcast"></i> Educational Podcasts</h2>
+                    <div class="media-grid">
+                        <div class="media-item audio-item">
+                            <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                                alt="Podcast about cyberbullying" class="audio-thumbnail">
+                            <div class="audio-content">
+                                <h3>Supporting Victims of Online Abuse</h3>
+                                <p>Listen to experts discuss strategies for supporting those affected by cyberbullying.
+                                </p>
+                                <audio controls class="audio-player">
+                                    <source src="../audio/pod1.m4a" type="audio/mp4">
+                                    Your browser does not support the audio element.
+                                </audio>
+
+                            </div>
+                        </div>
+
+                        <div class="media-item audio-item">
+                            <img src="https://images.unsplash.com/photo-1589903308904-1010c2294adc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                                alt="Digital wellness podcast" class="audio-thumbnail">
+                            <div class="audio-content">
+                                <h3>Digital Wellness & Mental Health</h3>
+                                <p>Exploring the connection between online activities and psychological well-being.</p>
+                                <audio controls class="audio-player">
+                                    <source src="../audio/pod4.m4a" type="audio/mp4">
+                                    Your browser does not support the audio element.
+                                </audio>
+                            </div>
+                        </div>
+
+                        <div class="media-item audio-item">
+                            <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                                alt="Podcast about cyberbullying" class="audio-thumbnail">
+                            <div class="audio-contentigit">
+                                <h3>Parenting in the Dal Age</h3>
+                                <p>Guidance for parents on monitoring and guiding children's online activities.</p>
+                                <audio controls class="audio-player">
+                                    <source src="../audio/pod3.m4a" type="audio/mp4">
+                                    Your browser does not support the audio element.
+                                </audio>
+                            </div>
+                        </div>
+
+                        <div class="media-item audio-item">
+                            <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                                alt="Podcast about cyberbullying" class="audio-thumbnail">
+                            <div class="audio-content">
+                                <h3>Legal Aspects of Cyberbullying</h3>
+                                <p>Understanding the legal consequences and protections against online harassment.</p>
+                                <audio controls class="audio-player">
+                                    <source src="../audio/pod4.m4a" type="audio/mp4">
+                                    Your browser does not support the audio element.
+                                </audio>
+                            </div>
+                        </div>
+
+                        <div class="media-item audio-item">
+                            <img src="https://images.unsplash.com/photo-1589903308904-1010c2294adc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                                alt="Digital wellness podcast" class="audio-thumbnail">
+                            <div class="audio-content">
+                                <h3>School Policies & Cyberbullying</h3>
+                                <p>How educational institutions are addressing online harassment among students.</p>
+                                <audio controls class="audio-player">
+                                    <source src="../audio/pod1.m4a" type="audio/mp4">
+                                    Your browser does not support the audio element.
+                                </audio>
+                            </div>
+                        </div>
+
+                        <div class="media-item audio-item">
+                            <img src="https://images.unsplash.com/photo-1589903308904-1010c2294adc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                                alt="Digital wellness podcast" class="audio-thumbnail">
+                            <div class="audio-content">
+                                <h3>Recovery & Resilience Stories</h3>
+                                <p>Inspiring stories from individuals who have overcome cyberbullying experiences.</p>
+                                <audio controls class="audio-player">
+                                    <source src="../audio/pod3.m4a" type="audio/mp4">
+                                    Your browser does not support the audio element.
+                                </audio>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="content-section">
+                    <h2>References</h2>
+                    <div class="references">
+                        <h3>Credible Sources on Cyberbullying</h3>
+                        <ul>
+                            <li><a href="https://www.stopbullying.gov/cyberbullying/what-is-it"
+                                    target="_blank">StopBullying.gov - What Is Cyberbullying</a></li>
+                            <li><a href="https://www.unicef.org/end-violence/how-to-stop-cyberbullying"
+                                    target="_blank">UNICEF - How to Stop Cyberbullying</a></li>
+                            <li><a href="https://cyberbullying.org/" target="_blank">Cyberbullying Research Center</a>
+                            </li>
+                            <li><a href="https://www.apa.org/topics/bullying/cyberbullying-online-social-media"
+                                    target="_blank">American Psychological Association - Cyberbullying</a></li>
+                            <li><a href="https://www.commonsensemedia.org/cyberbullying" target="_blank">Common Sense
+                                    Media - Cyberbullying</a></li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="sidebar">
+                <div class="sidebar-widget">
+                    <h3>Quick Facts</h3>
+                    <ul>
+                        <li>About 37% of young people between 12 and 17 have been bullied online</li>
+                        <li>Girls are more likely than boys to be victims of cyberbullying</li>
+                        <li>60% of teens have witnessed online bullying</li>
+                        <li>Only 1 in 10 teen victims will inform a parent or trusted adult</li>
+                        <li>Victims of cyberbullying are 2x more likely to attempt suicide</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3>Prevention Tips</h3>
+                    <ul>
+                        <li>Think before you post online</li>
+                        <li>Never share passwords with friends</li>
+                        <li>Adjust privacy settings on social media</li>
+                        <li>Save evidence of cyberbullying</li>
+                        <li>Talk to a trusted adult if you're being harassed</li>
+                        <li>Be an upstander, not a bystander</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3>Get Help Now</h3>
+                    <p>If you or someone you know is being cyberbullied:</p>
+                    <ul>
+                        <li><strong>Crisis Text Line:</strong> Text HOME to 741741</li>
+                        <li><strong>National Suicide Prevention Lifeline:</strong> 1-800-273-8255</li>
+                        <li><strong>StopBullying.gov:</strong> Report cyberbullying</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Enhanced Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>About Isimu Cyber Guardian</h3>
+                <p>Our mission is to educate and empower individuals to navigate the digital world safely and
+                    responsibly.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><i class="fas fa-chevron-right"></i><a href="home.html">Home</a></li>
+                    <li><i class="fas fa-chevron-right"></i><a href="profile.html">Profile</a></li>
+                    <li><i class="fas fa-chevron-right"></i><a href="login.html">Login</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Sangunto-Artacho,Sison-Pangasinan,Philippines</li>
+                    <li><i class="fas fa-phone"></i> +63 0945 7081 396</li>
+                    <li><i class="fas fa-envelope"></i> info@isimucyberguardian.com</li>
+                </ul>
+            </div>
+            <div class="footer-section footer-newsletter">
+                <h3>Newsletter</h3>
+                <p>Subscribe to our newsletter for the latest cybersecurity tips and updates.</p>
+                <form>
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-content">
+                <p class="copyright">&copy; 2025 Isimu Cyber Guardian. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
